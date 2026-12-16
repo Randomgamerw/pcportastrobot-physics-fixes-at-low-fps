@@ -1,3 +1,65 @@
+# Astro Bot PC Port: physics fixes at low FPS
+
+> **Work in progress.** This fork is still being put together: not everything described below has been uploaded
+> yet, and there is no download. For a working game today, use the
+> [original AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot).
+
+A fork of [AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot) (the native PC port of Astro Bot)
+that keeps the game's physics working when it runs below 60 FPS, and adds modded graphics options to the
+launcher. The changes will be offered upstream as a pull request; everything else is the original project.
+
+**Works with Astro Bot 01.018.000 and 01.019.000.** Setup finds every patched spot in your game by its code
+pattern instead of a fixed address, so the same launcher adapts to whichever of the two versions you install.
+
+## What this fork adds
+
+**Physics fixes for low frame rates**, applied automatically when the game is set up:
+
+- Rope bridges no longer shake and fly apart (the Ape Escape level and others)
+- Cloth and inflatables stay stable (the octopus, flags, balloons)
+- Astro's jumps keep their normal height
+- Jack-in-the-box pads no longer launch twice as high
+- Punched objects no longer fly too far
+- Water and paint pour in a steady stream instead of clumps
+- No soft-lock during bot rescues, and a Havok crash fix
+
+**Real-time speed down to 7 FPS.** The port normally keeps the game step at 30 FPS or more, because below that the
+physics broke. With these fixes the launcher can let it go down to 7 FPS without slow motion (this part needs the
+rebuilt `kyty_gpu.dll` from `Source/kyty-hybrid/0141-…`).
+
+**Modded graphics options** on the launcher's Graphics page, one dropdown each, vanilla by default: shadows, draw
+distance, model detail, texture detail, ambient occlusion, reflections, contact shadows, depth of field, volumetric
+haze, anti-aliasing, clouds and water detail. Lower settings trade looks for frame rate or video memory.
+
+## Still broken
+
+- **Dashing Dillo:** the half-circle spiked platforms flip back and forth and throw Astro off at 30 FPS.
+- **Ape Escape level:** the monkey net snaps between a few shapes (visual only).
+
+What is known about both, and what was tried: [Docs/PHYSICS_KNOWN_ISSUES.md](Docs/PHYSICS_KNOWN_ISSUES.md).
+
+## Using it
+
+There is no prebuilt download of this fork yet. To try it, build `AstroHybrid.App` (Release) and put the new
+`AstroHybrid.exe` in an existing AstroHybrid install. On the next launch it adds the physics fixes to your game
+once, or run Setup again.
+
+## For developers
+
+| Where | What |
+|---|---|
+| `AstroHybrid.App/Services/ForkPatches.cs` | finds the patch spots in the game at setup, adds the physics fixes |
+| `AstroHybrid.App/Services/ModdedGraphics.cs` | the graphics dropdowns, applied before each launch |
+| `AstroHybrid.App/Resources/astrohybrid-fork-patches.json` | the patches as byte patterns, generated |
+| `Tools/fork/` | the generator and verifier for that file |
+| `Source/kyty-hybrid/0141-…` | `ASTROHYBRID_MIN_GAME_STEP_HZ`: the lower game-step floor |
+
+The physics fixes come from the KytyPS5 delta-time patches for Astro Bot.
+
+---
+
+*The original AstroHybrid README follows.*
+
 # Astro Bot — Native PC Port (AstroHybrid)
 
 <a href="https://recomplauncher.com/game/pcportastrobot"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
