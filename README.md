@@ -1,7 +1,7 @@
 # Astro Bot PC Port: physics fixes at low FPS
 
 > **Work in progress.** This fork is still being put together: not everything described below has been uploaded
-> yet, and there is no download. For a working game today, use the
+> yet, and the download on the [Releases](../../releases) page is a test build. For the stable game, use the
 > [original AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot).
 
 A fork of [AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot) (the native PC port of Astro Bot)
@@ -40,9 +40,11 @@ What is known about both, and what was tried: [Docs/PHYSICS_KNOWN_ISSUES.md](Doc
 
 ## Using it
 
-There is no prebuilt download of this fork yet. To try it, build `AstroHybrid.App` (Release) and put the new
-`AstroHybrid.exe` in an existing AstroHybrid install. On the next launch it adds the physics fixes to your game
-once, or run Setup again.
+Download the zip from the [Releases](../../releases) page. It is the AstroHybrid 1.2.41 download with this fork's
+`AstroHybrid.exe`; set it up like the original. In an existing AstroHybrid 1.2.41 install you can instead replace
+`AstroHybrid.exe` with the one from the zip: the next launch adds the physics fixes to your game once.
+
+**Don't press Update in the launcher:** it installs the original AstroHybrid launcher over this one.
 
 ## For developers
 
